@@ -1,0 +1,9 @@
+/_build/
+/deps/
+/doc/
+/docs/
+/priv/plts/
+/.elixir_ls/
+*.beam
+erl_crash.dump
+.elixir-tools/
