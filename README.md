@@ -65,4 +65,4 @@ opens the surface, and the package ships no policy of its own.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT — see the LICENSE file.

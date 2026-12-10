@@ -1,0 +1,11 @@
+{
+  "name": "triage",
+  "recipes": [
+    {
+      "key": "triage.opened",
+      "process_key": "triage",
+      "match_resource": "AshOntology.Test.Plain.Thing",
+      "match_action": "open"
+    }
+  ]
+}

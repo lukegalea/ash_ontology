@@ -1,0 +1,196 @@
+{
+  "format": "ash_ontology/1",
+  "note": "Generated from the compiled declarations by `mix ash_ontology.overlay`; do not edit. It describes the code, names no deployment and attests nothing about a running system.",
+  "generator": {
+    "name": "ash_ontology",
+    "version": "0.1.0"
+  },
+  "manifest_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "resources": [
+    {
+      "module": "AshOntology.Test.Facade.WorkItem",
+      "domain": "AshOntology.Test.Domain",
+      "kind": "facade",
+      "phase": null,
+      "relation": null,
+      "hops": [
+        {
+          "kind": "facade",
+          "resource": "AshOntology.Test.Strangler.User",
+          "source": "AshOntology.Test.Strangler.User",
+          "relation": null
+        },
+        {
+          "kind": "strangled",
+          "resource": "AshOntology.Test.Strangler.User",
+          "source": null,
+          "relation": {
+            "repo": "AshOntology.Test.Repo",
+            "schema": "legacy",
+            "table": "users"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "name": "read",
+          "action_type": "read",
+          "primary": true,
+          "consequence": "read"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "module": "AshOntology.Test.Host.Fold",
+      "domain": "AshOntology.Test.Domain",
+      "kind": "folded",
+      "phase": null,
+      "relation": null,
+      "hops": [
+        {
+          "kind": "folded",
+          "resource": "AshOntology.Test.Host.AttributeAssertion",
+          "attributes": [
+            "email",
+            "name"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "read",
+          "action_type": "read",
+          "primary": true,
+          "consequence": "read"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "module": "AshOntology.Test.Host.Projection",
+      "domain": "AshOntology.Test.Domain",
+      "kind": "projected",
+      "phase": null,
+      "relation": null,
+      "hops": [
+        {
+          "kind": "projected",
+          "resource": "AshOntology.Test.Host.SourceRecord",
+          "relation": {
+            "repo": "AshOntology.Test.Repo",
+            "schema": "public",
+            "table": "source_records"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "name": "read",
+          "action_type": "read",
+          "primary": true,
+          "consequence": "read"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "module": "AshOntology.Test.Plain.Thing",
+      "domain": "AshOntology.Test.Domain",
+      "kind": "owned",
+      "phase": null,
+      "relation": null,
+      "hops": [],
+      "actions": [
+        {
+          "name": "create",
+          "action_type": "create",
+          "primary": false,
+          "consequence": "mutation"
+        },
+        {
+          "name": "open",
+          "action_type": "create",
+          "primary": false,
+          "consequence": "mutation",
+          "effects": [
+            {
+              "op": "attribute_write",
+              "target": "name"
+            }
+          ],
+          "bpmn": [
+            "triage"
+          ],
+          "recipes": [
+            "triage.opened"
+          ]
+        },
+        {
+          "name": "read",
+          "action_type": "read",
+          "primary": true,
+          "consequence": "read"
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "module": "AshOntology.Test.Strangler.User",
+      "domain": "AshOntology.Test.Domain",
+      "kind": "strangled",
+      "phase": "read_from_legacy",
+      "relation": {
+        "repo": "AshOntology.Test.Repo",
+        "schema": "strangler",
+        "table": "users"
+      },
+      "hops": [
+        {
+          "kind": "strangled",
+          "resource": "AshOntology.Test.Strangler.User",
+          "source": "AshOntology.Test.Legacy.UserTwin",
+          "relation": {
+            "repo": "AshOntology.Test.Repo",
+            "schema": "legacy",
+            "table": "users"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "name": "create",
+          "action_type": "create",
+          "primary": false,
+          "consequence": "mutation"
+        },
+        {
+          "name": "destroy",
+          "action_type": "destroy",
+          "primary": false,
+          "consequence": "destructive"
+        },
+        {
+          "name": "read",
+          "action_type": "read",
+          "primary": true,
+          "consequence": "read"
+        },
+        {
+          "name": "update",
+          "action_type": "update",
+          "primary": false,
+          "consequence": "mutation"
+        }
+      ],
+      "relationships": [
+        {
+          "name": "user_twin",
+          "type": "belongs_to",
+          "destination": "AshOntology.Test.Legacy.UserTwin"
+        }
+      ]
+    }
+  ]
+}
