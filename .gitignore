@@ -1,7 +1,6 @@
 /_build/
 /deps/
 /doc/
-/docs/
 /priv/plts/
 /.elixir_ls/
 *.beam
