@@ -5,9 +5,11 @@
 defmodule AshOntology.Test.Legacy.ItemsTwin do
   @moduledoc "The legacy relation behind the test union and derived declarations."
   use Ash.Resource,
-    domain: AshOntology.Test.Domain,
+    domain: nil,
     data_layer: AshPostgres.DataLayer,
-    extensions: [AshStrangler.Twin]
+    extensions: [AshStrangler.Twin],
+    # Read only as the relation behind the union and derived declarations: no domain lists it.
+    validate_domain_inclusion?: false
 
   postgres do
     table "items"

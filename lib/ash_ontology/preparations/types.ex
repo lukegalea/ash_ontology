@@ -7,8 +7,11 @@ defmodule AshOntology.Preparations.Types do
 
   use Ash.Resource.Preparation
 
+  alias Ash.DataLayer.Simple
+  alias AshOntology.Type
+
   @impl true
   def prepare(query, _opts, _context) do
-    Ash.DataLayer.Simple.set_data(query, AshOntology.Type.rows())
+    Simple.set_data(query, Type.rows())
   end
 end

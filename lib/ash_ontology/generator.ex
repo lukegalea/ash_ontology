@@ -66,6 +66,8 @@ defmodule AshOntology.Generator do
   """
 
   alias AshOntology.Document
+  alias AshStrangler.Facade.Hop
+  alias Spark.Dsl.Extension
 
   @task "mix ash_ontology.overlay"
 
@@ -280,7 +282,7 @@ defmodule AshOntology.Generator do
   # The strangler phase of a strangled resource: the single control knob the
   # `strangler` section declares.
   defp phase(resource, "strangled") do
-    resource_phase = Spark.Dsl.Extension.get_opt(resource, [:strangler], :phase)
+    resource_phase = Extension.get_opt(resource, [:strangler], :phase)
     resource_phase && Atom.to_string(resource_phase)
   end
 
@@ -305,7 +307,7 @@ defmodule AshOntology.Generator do
   end
 
   defp chain_hops(resource) do
-    case AshStrangler.Facade.Hop.chain(resource) do
+    case Hop.chain(resource) do
       {:error, reason} ->
         raise ArgumentError,
               "cannot read the hop chain of #{inspect(resource)}: #{inspect(reason)}"
@@ -374,7 +376,7 @@ defmodule AshOntology.Generator do
   # strangled/union/derived resource is. `nil` over storage that is not
   # Postgres (an embedded, in-memory or simple resource, facades among them).
   defp relation(resource) do
-    case AshStrangler.Facade.Hop.relation(resource) do
+    case Hop.relation(resource) do
       {:error, reason} ->
         raise ArgumentError,
               "cannot read the relation of #{inspect(resource)}: #{inspect(reason)}"
