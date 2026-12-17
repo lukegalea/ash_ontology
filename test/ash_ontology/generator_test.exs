@@ -10,6 +10,7 @@ defmodule AshOntology.GeneratorTest do
   """
   use ExUnit.Case, async: true
 
+  alias Ash.Resource.Info
   alias AshOntology.{Document, Generator}
   alias AshOntology.Test.Source
 
@@ -309,7 +310,7 @@ defmodule AshOntology.GeneratorTest do
   end
 
   defp sections_of(resource) do
-    [Ash.Resource.Dsl | Ash.Resource.Info.extensions(resource)]
+    [Ash.Resource.Dsl | Info.extensions(resource)]
     |> Enum.flat_map(fn extension ->
       extension.sections()
       |> List.wrap()

@@ -21,7 +21,7 @@ defmodule AshOntology.Test.Strangler.User do
   end
 
   attributes do
-    attribute :id, :uuid, primary_key?: true, allow_nil?: false, writable?: false
+    attribute :id, :uuid, primary_key?: true, allow_nil?: false, writable?: false, public?: true
     attribute :email, :string, public?: true
   end
 
