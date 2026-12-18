@@ -16,7 +16,7 @@ defmodule AshOntology.Actions do
 
   @impl true
   def run(input, _opts, _context) do
-    filter = Ash.Changeset.get_argument(input, :resource)
+    filter = Ash.ActionInput.get_argument(input, :resource)
 
     rows =
       Overlay.resources()
