@@ -162,4 +162,4 @@ A worked example that CI runs: [`test/ash_ontology/generator_test.exs`](test/ash
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/lukegalea/ash_ontology/blob/main/LICENSE).
