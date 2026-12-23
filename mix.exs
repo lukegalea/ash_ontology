@@ -13,9 +13,8 @@ defmodule AshOntology.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       description:
-        "The ontology overlay: a generated, byte-stable description of one build's Ash " <>
-          "resources — their backing, relations, actions and edges — plus the model map " <>
-          "that reads it as rows.",
+        "Generate a checked-in JSON description of your app's Ash resources: where their rows " <>
+          "live, what their actions do and how they link. Browse it as a model map.",
       package: package(),
       docs: &docs/0,
       dialyzer: [plt_local_path: "priv/plts", plt_core_path: "priv/plts", plt_add_apps: [:mix]]

@@ -1,0 +1,76 @@
+{
+  "status": {
+    "stage": "early",
+    "note": "0.1.0, git only, no release tag. ash_enterprise gates its committed file in CI."
+  },
+  "spectrum": {
+    "rung": "schema",
+    "note": "It describes declarations. It decides nothing and calls no model."
+  },
+  "links": {
+    "domain_map": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/DOMAIN-MAP.md",
+    "spectrum": "https://github.com/lukegalea/ash_enterprise/blob/main/docs/manifesto/08-models-observe-declarations-decide.md#the-spectrum"
+  },
+  "works_with": [
+    {
+      "package": "ash_strangler",
+      "enables": "Backing kinds, hop chains and legacy column coverage for strangled and facade resources.",
+      "evidence": "lib/ash_ontology/generator.ex"
+    },
+    {
+      "package": "ash_agent",
+      "enables": "The declared effects of each action in the file.",
+      "evidence": "lib/ash_ontology/generator.ex"
+    },
+    {
+      "package": "ash_oban",
+      "enables": "The triggers and scheduled actions that run each action.",
+      "evidence": "lib/ash_ontology/generator.ex"
+    },
+    {
+      "package": "ash_a2ui",
+      "enables": "The model map as a screen.",
+      "evidence": "lib/ash_ontology/ui.ex"
+    },
+    {
+      "package": "ash_agent_tools",
+      "enables": "The semantic manifest a source returns to the generator.",
+      "evidence": "lib/ash_ontology/source.ex"
+    }
+  ],
+  "surfaces": [
+    {
+      "name": "`mix ash_ontology.overlay [--check]`",
+      "kind": "mix task: write or verify the file",
+      "evidence": "lib/mix/tasks/ash_ontology.overlay.ex"
+    },
+    {
+      "name": "`AshOntology.Source`",
+      "kind": "behaviour your app implements",
+      "evidence": "lib/ash_ontology/source.ex"
+    },
+    {
+      "name": "`AshOntology.Overlay`",
+      "kind": "runtime reader of the file",
+      "evidence": "lib/ash_ontology/overlay.ex"
+    },
+    {
+      "name": "`AshOntology.Domain`",
+      "kind": "code interfaces over the model map rows",
+      "evidence": "lib/ash_ontology/domain.ex"
+    },
+    {
+      "name": "`AshOntology.UI`",
+      "kind": "A2UI surface",
+      "evidence": "lib/ash_ontology/ui.ex"
+    }
+  ],
+  "example": "test/ash_ontology/generator_test.exs",
+  "limits": [
+    "It describes the code of one build. It attests nothing about a running system.",
+    "It has no policies. Anyone your app lets open the model map sees the whole of it.",
+    "It describes only the resources your source lists.",
+    "It does not build the semantic manifest itself: your source supplies it.",
+    "No installer and no release tag."
+  ]
+}
