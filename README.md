@@ -91,6 +91,9 @@ end
 - It brings `ash_strangler`, `ash_agent`, `ash_oban`, `ash_a2ui` and `ash_postgres` with it. `ash_agent` in turn
   brings `ash_ai` and `req_llm`.
 - The `scoped_env` override is needed because `ash_a2ui` asks for `v0.3.0` and `ash_agent` for `v0.2.0`.
+- `ash_agent_tools` requires `ash_induction`, which is
+  [source-available, not open source](https://github.com/lukegalea/ash_induction/blob/main/LICENSES/LicenseRef-Individual-Use-1.0.txt):
+  an organisation needs a separate written licence to use it.
 - If you pin `ash_agent` to a commit, add `override: true` to it, as ash_enterprise does.
 
 ## Works with
